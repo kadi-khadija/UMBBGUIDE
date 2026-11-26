@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette: deep navy (UMBB) + amber accent -->
+    <color name="colorPrimary">#1B3A6B</color>
+    <color name="colorPrimaryDark">#122849</color>
+    <color name="colorAccent">#F6A609</color>
+
+    <color name="bg">#F4F6FA</color>
+    <color name="cardBg">#FFFFFF</color>
+    <color name="textPrimary">#1A1A1A</color>
+    <color name="textSecondary">#5F6B7A</color>
+    <color name="divider">#E0E4EB</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part 2 strings — Part 1 strings + faculties navigation. -->
+<resources>
+    <string name="app_name">UMBB Guide</string>
+
+    <!-- Home presentation -->
+    <string name="uni_short_name">UMBB</string>
+    <string name="uni_full_name">M\'Hamed Bougara University of Boumerdès</string>
+    <string name="uni_description">The University of M\'Hamed Bougara de Boumerdès (UMBB) is a public university located in Boumerdès, Algeria, about 50 km east of Algiers. Founded in 1998, it hosts more than 26,000 students across six faculties covering sciences, technology, hydrocarbons and chemistry, economics, law, and letters and languages. The university is a major academic pole of the region, closely linked to the national industrial fabric, in particular the hydrocarbon and petrochemical sector.</string>
+    <string name="quick_access">Quick access</string>
+    <string name="contact_info">Contact</string>
+    <string name="uni_phone">+213 24 81 88 88</string>
+    <string name="uni_email">contact@univ-boumerdes.dz</string>
+    <string name="uni_website">https://www.univ-boumerdes.dz</string>
+
+    <!-- Faculties screen -->
+    <string name="faculties">Faculties</string>
+
+    <!-- Accessibility -->
+    <string name="cd_campus">UMBB campus</string>
+    <string name="cd_image">Image</string>
+</resources>

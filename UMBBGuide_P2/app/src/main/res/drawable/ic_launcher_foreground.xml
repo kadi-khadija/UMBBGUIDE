@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foreground of the adaptive launcher icon: a white graduation cap. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cap board (diamond) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,30 L82,42 L54,54 L26,42 Z" />
+    <!-- Cap base (trapezoid over the head) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,53 L70,53 L66,69 L42,69 Z" />
+    <!-- Tassel string -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M80,42 L80,58 L83,58 L83,42 Z" />
+    <!-- Tassel knot -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M81.5,60 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>
