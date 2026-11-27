@@ -10,10 +10,6 @@ import android.widget.TextView
 import dz.umbb.mobileguide.R
 import dz.umbb.mobileguide.model.Faculty
 
-/**
- * FacultyAdapter — implements the four required methods getCount/getItem/
- * getItemId/getView. It builds each row from item_faculty.xml.
- */
 class FacultyAdapter(
     private val context: Context,
     private val data: ArrayList<Faculty>,
@@ -43,7 +39,6 @@ class FacultyAdapter(
         view.setOnClickListener { onClick(faculty) }
         return view
     }
-
     private class FacultyViewHolder(view: View) {
         val image: ImageView = view.findViewById(R.id.ivFacultyImage)
         val name: TextView = view.findViewById(R.id.tvFacultyName)
