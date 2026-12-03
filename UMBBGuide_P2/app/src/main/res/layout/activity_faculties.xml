@@ -22,5 +22,21 @@
         android:divider="@android:color/transparent"
         android:dividerHeight="0dp"
         android:padding="6dp"
-        android:scrollbars="none" />
+        android:scrollbars="none"
+        android:visibility="visible" />
+
+    <GridView
+        android:id="@+id/gridView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:columnWidth="160dp"
+        android:gravity="center"
+        android:horizontalSpacing="6dp"
+        android:numColumns="2"
+        android:padding="6dp"
+        android:stretchMode="columnWidth"
+        android:verticalSpacing="6dp"
+        android:scrollbars="none"
+        android:visibility="gone" />
+
 </LinearLayout>
