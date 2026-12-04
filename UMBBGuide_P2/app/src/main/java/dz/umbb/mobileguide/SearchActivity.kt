@@ -9,14 +9,13 @@ import android.view.View
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import dz.umbb.mobileguide.data.UniversityData
 import dz.umbb.mobileguide.search.SearchAdapter
 import dz.umbb.mobileguide.search.SearchEntry
 import java.util.Locale
 
-class SearchActivity : AppCompatActivity() {
+class SearchActivity : BaseActivity() {
 
     private lateinit var searchAdapter: SearchAdapter
     private lateinit var emptyMessage: TextView
