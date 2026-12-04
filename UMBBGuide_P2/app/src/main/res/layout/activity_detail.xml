@@ -117,7 +117,9 @@
                 android:textColor="@color/textPrimary"
                 android:textSize="15sp"
                 android:clickable="true"
-                android:focusable="true"/>
+                android:focusable="true"
+                android:textDirection="ltr"
+                android:textAlignment="viewStart"/>
 
             <TextView
                 android:id="@+id/tvEmail"
@@ -131,7 +133,9 @@
                 android:textColor="@color/textPrimary"
                 android:textSize="15sp"
                 android:clickable="true"
-                android:focusable="true"/>
+                android:focusable="true"
+                android:textDirection="ltr"
+                android:textAlignment="viewStart"/>
 
             <TextView
                 android:id="@+id/tvLocation"

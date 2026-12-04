@@ -121,7 +121,9 @@
                 android:drawableTint="@color/colorPrimary"
                 android:gravity="center_vertical"
                 android:textColor="@color/textPrimary"
-                android:textSize="15sp" />
+                android:textSize="15sp"
+                android:textDirection="ltr"
+                android:textAlignment="viewStart"/>
 
             <TextView
                 android:id="@+id/tvEmail"
@@ -133,7 +135,9 @@
                 android:drawableTint="@color/colorPrimary"
                 android:gravity="center_vertical"
                 android:textColor="@color/textPrimary"
-                android:textSize="15sp" />
+                android:textSize="15sp"
+                android:textDirection="ltr"
+                android:textAlignment="viewStart"/>
 
             <TextView
                 android:id="@+id/tvLocation"

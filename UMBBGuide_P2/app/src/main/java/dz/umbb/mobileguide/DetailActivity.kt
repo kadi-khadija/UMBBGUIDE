@@ -1,18 +1,17 @@
 package dz.umbb.mobileguide
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import dz.umbb.mobileguide.data.UniversityData
-import android.content.Intent
-import android.net.Uri
-import android.widget.PopupMenu
 
-class DetailActivity : AppCompatActivity() {
+class DetailActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,25 +26,18 @@ class DetailActivity : AppCompatActivity() {
         if (type == TYPE_FACULTY) bindFaculty(id) else bindDepartment(id)
 
         findViewById<TextView>(R.id.tvPhone).setOnClickListener {
-            val phone = findViewById<TextView>(R.id.tvPhone).text.toString()
-            showPhoneMenu(phone)
+            showPhoneMenu(findViewById<TextView>(R.id.tvPhone).text.toString())
         }
 
         findViewById<TextView>(R.id.tvEmail).setOnClickListener {
-            val email = findViewById<TextView>(R.id.tvEmail).text.toString()
-            openEmail(email)
+            openEmail(findViewById<TextView>(R.id.tvEmail).text.toString())
         }
 
         findViewById<TextView>(R.id.tvLocation).setOnClickListener {
-            val type = intent.getStringExtra(EXTRA_TYPE) ?: TYPE_DEPARTMENT
-            val id = intent.getIntExtra(EXTRA_ID, -1)
-
             if (type == TYPE_FACULTY) {
-                val faculty = UniversityData.getFaculty(id)
-                faculty?.let { openMaps(it.lat, it.lng) }
+                UniversityData.getFaculty(id)?.let { openMaps(it.lat, it.lng) }
             } else {
-                val department = UniversityData.getDepartment(id)
-                department?.let { openMaps(it.lat, it.lng) }
+                UniversityData.getDepartment(id)?.let { openMaps(it.lat, it.lng) }
             }
         }
     }
@@ -77,40 +69,25 @@ class DetailActivity : AppCompatActivity() {
 
     private fun showPhoneMenu(phone: String) {
         val popupMenu = PopupMenu(this, findViewById(R.id.tvPhone))
-
-        popupMenu.menu.add("call")
-        popupMenu.menu.add("Send SMS")
+        popupMenu.menu.add(0, ID_CALL, 0, R.string.call)
+        popupMenu.menu.add(0, ID_SMS, 1, R.string.send_sms)
 
         popupMenu.setOnMenuItemClickListener { item ->
-            when (item.title.toString()) {
-                "call" -> {
-                    val intent = Intent(Intent.ACTION_DIAL)
-                    intent.data = Uri.parse("tel:$phone")
-                    startActivity(intent)
-                }
-
-                "Send SMS" -> {
-                    val intent = Intent(Intent.ACTION_SENDTO)
-                    intent.data = Uri.parse("smsto:$phone")
-                    startActivity(intent)
-                }
+            when (item.itemId) {
+                ID_CALL -> startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone")))
+                ID_SMS -> startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$phone")))
             }
             true
         }
-
         popupMenu.show()
     }
 
     private fun openEmail(email: String) {
-        val intent = Intent(Intent.ACTION_SENDTO)
-        intent.data = Uri.parse("mailto:$email")
-        startActivity(intent)
+        startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$email")))
     }
 
     private fun openMaps(lat: Double, lng: Double) {
-        val uri = Uri.parse("geo:$lat,$lng?q=$lat,$lng")
-        val intent = Intent(Intent.ACTION_VIEW, uri)
-        startActivity(intent)
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$lat,$lng?q=$lat,$lng")))
     }
 
     private fun notFound() {
@@ -128,5 +105,7 @@ class DetailActivity : AppCompatActivity() {
         const val EXTRA_ID = "id"
         const val TYPE_FACULTY = "faculty"
         const val TYPE_DEPARTMENT = "department"
+        private const val ID_CALL = 1
+        private const val ID_SMS = 2
     }
 }

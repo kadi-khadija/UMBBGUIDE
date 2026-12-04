@@ -1,4 +1,3 @@
-
 package dz.umbb.mobileguide
 
 import android.content.Intent
@@ -12,12 +11,11 @@ import android.widget.ListView
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import dz.umbb.mobileguide.adapter.DepartmentAdapter
 import dz.umbb.mobileguide.data.UniversityData
 
-class DepartmentsActivity : AppCompatActivity() {
+class DepartmentsActivity : BaseActivity() {
 
     private var facultyId: Int = -1
 
@@ -46,72 +44,49 @@ class DepartmentsActivity : AppCompatActivity() {
 
         supportActionBar?.title = faculty.name
 
-        // Display faculty information
-        findViewById<ImageView>(R.id.ivDetailImage)
-            .setImageResource(faculty.imageRes)
-
+        findViewById<ImageView>(R.id.ivDetailImage).setImageResource(faculty.imageRes)
         findViewById<TextView>(R.id.tvDetailName).text = faculty.name
         findViewById<TextView>(R.id.tvDetailDesc).text = faculty.description
         findViewById<TextView>(R.id.tvSpec).text = faculty.specialtiesText
-
         findViewById<TextView>(R.id.tvPhone).text = faculty.phone
         findViewById<TextView>(R.id.tvEmail).text = faculty.email
-
         findViewById<TextView>(R.id.tvLocation).text =
             getString(R.string.location_format, faculty.lat, faculty.lng)
 
         // Phone: show Call / Send SMS menu
         findViewById<TextView>(R.id.tvPhone).setOnClickListener { view ->
             val popupMenu = PopupMenu(this, view)
-
-            popupMenu.menu.add("Call")
-            popupMenu.menu.add("Send SMS")
+            popupMenu.menu.add(0, ID_CALL, 0, R.string.call)
+            popupMenu.menu.add(0, ID_SMS, 1, R.string.send_sms)
 
             popupMenu.setOnMenuItemClickListener { item ->
-                when (item.title.toString()) {
-                    "Call" -> {
-                        val callIntent = Intent(Intent.ACTION_DIAL)
-                        callIntent.data = Uri.parse("tel:${faculty.phone}")
-                        startActivity(callIntent)
-                    }
-
-                    "Send SMS" -> {
-                        val smsIntent = Intent(Intent.ACTION_SENDTO)
-                        smsIntent.data = Uri.parse("smsto:${faculty.phone}")
-                        startActivity(smsIntent)
-                    }
+                when (item.itemId) {
+                    ID_CALL -> startActivity(
+                        Intent(Intent.ACTION_DIAL, Uri.parse("tel:${faculty.phone}"))
+                    )
+                    ID_SMS -> startActivity(
+                        Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${faculty.phone}"))
+                    )
                 }
                 true
             }
-
             popupMenu.show()
         }
 
-        // Email: open email application
         findViewById<TextView>(R.id.tvEmail).setOnClickListener {
-            val emailIntent = Intent(Intent.ACTION_SENDTO)
-            emailIntent.data = Uri.parse("mailto:${faculty.email}")
-            startActivity(emailIntent)
+            startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${faculty.email}")))
         }
 
-        // Location: open Maps
         findViewById<TextView>(R.id.tvLocation).setOnClickListener {
-            val mapsUri = Uri.parse(
-                "geo:${faculty.lat},${faculty.lng}?q=${faculty.lat},${faculty.lng}"
-            )
-
-            val mapsIntent = Intent(Intent.ACTION_VIEW, mapsUri)
-            startActivity(mapsIntent)
+            val mapsUri = Uri.parse("geo:${faculty.lat},${faculty.lng}?q=${faculty.lat},${faculty.lng}")
+            startActivity(Intent(Intent.ACTION_VIEW, mapsUri))
         }
 
-        // Get ListView and GridView
         listView = findViewById(R.id.listView)
         gridView = findViewById(R.id.gridView)
 
-        // Get departments of the selected faculty
         val departments = UniversityData.departmentsOf(facultyId)
 
-        // Create one adapter for both views
         val adapter = DepartmentAdapter(this, departments) { dept ->
             val intent = Intent(this, DetailActivity::class.java)
             intent.putExtra(DetailActivity.EXTRA_TYPE, DetailActivity.TYPE_DEPARTMENT)
@@ -122,7 +97,6 @@ class DepartmentsActivity : AppCompatActivity() {
         listView.adapter = adapter
         gridView.adapter = adapter
 
-        // Restore the previously saved display mode
         currentMode = ViewMode.getMode(this)
         applyViewMode(currentMode)
     }
@@ -145,38 +119,35 @@ class DepartmentsActivity : AppCompatActivity() {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        val toggleItem = menu.findItem(R.id.action_toggle_view)
-
-        toggleItem?.title = if (currentMode == ViewMode.LIST) {
-            "Grid View"
-        } else {
-            "List View"
-        }
-
+        menu.findItem(R.id.action_toggle_view)?.setTitle(
+            if (currentMode == ViewMode.LIST) R.string.grid_view else R.string.list_view
+        )
         return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.action_toggle_view) {
-
-            val newMode = if (currentMode == ViewMode.LIST) {
-                ViewMode.GRID
-            } else {
-                ViewMode.LIST
-            }
-
+            val newMode = if (currentMode == ViewMode.LIST) ViewMode.GRID else ViewMode.LIST
             ViewMode.saveMode(this, newMode)
             applyViewMode(newMode)
-
             invalidateOptionsMenu()
             return true
         }
-
+        if (item.itemId == R.id.action_search) {
+            startActivity(Intent(this, SearchActivity::class.java))
+            return true
+        }
+        // action_language is handled in BaseActivity
         return super.onOptionsItemSelected(item)
     }
 
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    companion object {
+        private const val ID_CALL = 1
+        private const val ID_SMS = 2
     }
 }

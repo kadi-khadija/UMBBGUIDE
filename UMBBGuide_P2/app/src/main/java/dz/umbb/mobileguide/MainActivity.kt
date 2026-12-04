@@ -1,15 +1,17 @@
 package dz.umbb.mobileguide
 
+
+
 import android.content.Intent
-import android.os.Bundle
-import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 import android.net.Uri
+import android.os.Bundle
+import android.view.Menu
+import android.widget.Button
 import android.widget.PopupMenu
 import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +21,6 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(toolbar)
         supportActionBar?.title = getString(R.string.app_name)
 
-        // Explicit intent: open the faculties list.
         findViewById<Button>(R.id.btnFaculties).setOnClickListener {
             startActivity(Intent(this, FacultiesActivity::class.java))
         }
@@ -27,44 +28,38 @@ class MainActivity : AppCompatActivity() {
         // Phone: show Call / Send SMS menu
         findViewById<TextView>(R.id.tvUniPhone).setOnClickListener {
             val phone = getString(R.string.uni_phone)
-
             val popupMenu = PopupMenu(this, findViewById(R.id.tvUniPhone))
-            popupMenu.menu.add("Call")
-            popupMenu.menu.add("Send SMS")
+            popupMenu.menu.add(0, ID_CALL, 0, R.string.call)
+            popupMenu.menu.add(0, ID_SMS, 1, R.string.send_sms)
 
             popupMenu.setOnMenuItemClickListener { item ->
-                when (item.title.toString()) {
-                    "Call" -> {
-                        val callIntent = Intent(Intent.ACTION_DIAL)
-                        callIntent.data = Uri.parse("tel:$phone")
-                        startActivity(callIntent)
-                    }
-
-                    "Send SMS" -> {
-                        val smsIntent = Intent(Intent.ACTION_SENDTO)
-                        smsIntent.data = Uri.parse("smsto:$phone")
-                        startActivity(smsIntent)
-                    }
+                when (item.itemId) {
+                    ID_CALL -> startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone")))
+                    ID_SMS -> startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$phone")))
                 }
                 true
             }
-
             popupMenu.show()
         }
 
-          // Email: open email application
         findViewById<TextView>(R.id.tvUniEmail).setOnClickListener {
             val email = getString(R.string.uni_email)
-            val emailIntent = Intent(Intent.ACTION_SENDTO)
-            emailIntent.data = Uri.parse("mailto:$email")
-            startActivity(emailIntent)
+            startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$email")))
         }
 
-        // Website: open university website in browser
         findViewById<TextView>(R.id.tvUniWebsite).setOnClickListener {
             val website = getString(R.string.uni_website)
-            val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(website))
-            startActivity(webIntent)
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(website)))
         }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    companion object {
+        private const val ID_CALL = 1
+        private const val ID_SMS = 2
     }
 }
