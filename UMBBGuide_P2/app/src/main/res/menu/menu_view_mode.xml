@@ -6,5 +6,9 @@
         android:id="@+id/action_toggle_view"
         android:title="Grid View"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_search"
+        android:title="Search"
+        app:showAsAction="never" />
 
 </menu>

@@ -27,5 +27,8 @@
             android:parentActivityName=".FacultiesActivity" />
 
         <activity android:name=".DetailActivity" />
+        <activity
+            android:name=".SearchActivity"
+            android:parentActivityName=".MainActivity" />
     </application>
 </manifest>

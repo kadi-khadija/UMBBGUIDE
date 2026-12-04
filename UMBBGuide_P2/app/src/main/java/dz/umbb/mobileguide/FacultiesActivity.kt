@@ -93,6 +93,12 @@ class FacultiesActivity : AppCompatActivity() {
             invalidateOptionsMenu()
             return true
         }
+        if (item.itemId == R.id.action_search) {
+            startActivity(
+                Intent(this, SearchActivity::class.java)
+            )
+            return true
+        }
 
         return super.onOptionsItemSelected(item)
     }
