@@ -23,7 +23,7 @@ class DetailActivity : BaseActivity() {
 
         val type = intent.getStringExtra(EXTRA_TYPE) ?: TYPE_DEPARTMENT
         val id = intent.getIntExtra(EXTRA_ID, -1)
-        if (type == TYPE_FACULTY) bindFaculty(id) else bindDepartment(id)
+        if (type == TYPE_DEPARTMENT) bindDepartment(id)
 
         findViewById<TextView>(R.id.tvPhone).setOnClickListener {
             showPhoneMenu(findViewById<TextView>(R.id.tvPhone).text.toString())
@@ -34,26 +34,12 @@ class DetailActivity : BaseActivity() {
         }
 
         findViewById<TextView>(R.id.tvLocation).setOnClickListener {
-            if (type == TYPE_FACULTY) {
-                UniversityData.getFaculty(id)?.let { openMaps(it.lat, it.lng) }
-            } else {
+            if (type == TYPE_DEPARTMENT) {
                 UniversityData.getDepartment(id)?.let { openMaps(it.lat, it.lng) }
             }
         }
     }
 
-    private fun bindFaculty(id: Int) {
-        val f = UniversityData.getFaculty(id) ?: return notFound()
-        supportActionBar?.title = f.name
-        findViewById<ImageView>(R.id.ivDetailImage).setImageResource(f.imageRes)
-        findViewById<TextView>(R.id.tvDetailName).text = f.name
-        findViewById<TextView>(R.id.tvDetailDesc).text = f.description
-        findViewById<View>(R.id.specSection).visibility = View.VISIBLE
-        findViewById<TextView>(R.id.tvSpec).text = f.specialtiesText
-        findViewById<TextView>(R.id.tvPhone).text = f.phone
-        findViewById<TextView>(R.id.tvEmail).text = f.email
-        findViewById<TextView>(R.id.tvLocation).text = getString(R.string.location_format, f.lat, f.lng)
-    }
 
     private fun bindDepartment(id: Int) {
         val d = UniversityData.getDepartment(id) ?: return notFound()
